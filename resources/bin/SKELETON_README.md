@@ -1,0 +1,4 @@
+# Skeleton readme
+This is the readme for the skeleton package and should be removed if the skeleton is used to generate any new packages. Also, the scripts within `./bin` should be removed unless you have a good reason for keeping them. The scripts in this directory are admin scripts for performing various tasks in the package. Ideally you do not want them in every package you build but in a central place where you can use them to administer multiple packages.
+
+To use the scripts you will need [shflags]() installed (in your PATH) as this is used to handle the command line arguments for all the scripts. This means that they have a `--help` option you can use.

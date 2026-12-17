@@ -1,8 +1,4 @@
 #!/bin/bash
-# Run from the build directory which should be directoly below the root with
-# the .bumpversion.cfg in it
-set -eu
-curdir="$PWD"
 parse_git_branch() {
     git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/\1/'
 }
@@ -13,16 +9,61 @@ abort() {
     exit 1
 }
 
+# source in some common functions
+. common.sh
+PROG_NAME="=== increment-version ==="
+USAGE=$(
+cat <<EOF
+$PROG_NAME
+Bump the version number. In most cases <version> should be
+major, minor, patch or release, although this may depend on the
+.bumpversion.cfg file.
+
+USAGE: $0 [flags] <repo_root> <version>
+EOF
+)
+. shflags
+
+FLAGS_HELP="$USAGE"
+
+# parse the command-line
+FLAGS "$@" || exit $?
+eval set -- "${FLAGS_ARGV}"
+
+# Make sure the root directory is set
+if [[ -z "$1" ]]; then
+  echo "[error] no repo root defined" 2>&1
+  exit 1
+fi
+
+# Make sure the root directory is set
+if [[ -z "$2" ]]; then
+  echo "[error] no version defined" 2>&1
+  exit 1
+fi
+
+# exit on error and undef not allowed
+set -eu
+
+ROOT_DIR=$(readlink -f "$1")
+# Version should be major, minor, patch, release, build
+VERSION="$2"
+
+echo "$PROG_NAME"
+echo "[info] repo root: $ROOT_DIR"
+echo "[info] bumping version: $VERSION"
+
+# Make sure all the expected files and dirs are available
+# **** this also sets a load of variables that will be used below ****
+check_repo "$ROOT_DIR"
+
+curdir="$PWD"
+
 trap 'abort' SIGINT
 
-git_branch="$(parse_git_branch)"
-
-# Version should be major, minor, patch, release, build
-VERSION="$1"
-
 # Do a dry from
-curdir="$PWD"
-cd ../../../
+cd "$ROOT_DIR"
+git_branch="$(parse_git_branch)"
 bumpversion --list --dry-run "${VERSION}"
 
 # Now ask the user if that is ok

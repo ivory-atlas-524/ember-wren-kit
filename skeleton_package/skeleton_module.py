@@ -7,54 +7,55 @@ You can flesh out the module level docstring if you want. It will appear in
 the API documentation.
 """
 # Importing the version number (in __init__.py) and the package name
-from skeleton_package import __version__, __name__ as pkg_name
-from simple_progress import progress
+from skeleton_package import (
+    __version__,
+    __name__ as pkg_name,
+    log
+)
 import argparse
 import sys
+import os
+import logging
 # import pprint as pp
 
-
-# Move a load of these to constants
-# The prefix for verbose messages and the location to write the messages
-MSG_PREFIX = '[info]'
-"""This is prefixed onto verbose massages (you do not have to use though). This
-is also how you docstring a constant so sphinx will include in the docs
-(`str`)
-"""
-MSG_OUT = sys.stderr
-"""The location of verbose messages
+_SCRIPT_NAME = "stupid cmd-line program"
+"""The name of the script (`str`)
 """
 
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 def _main():
-    """The main entry point for the script.
-
-    Notes
-    -----
-    I make this private so it does not show up in the API docs. Private
-    functions in python are not enforced (as in java for example) but the
-    convention is that anything prefixed with an _ should be considered
-    "private" and should not be called by API users.
+    """The main entry point for the script. For API use see
+    ``something else``.
     """
     # Initialise and parse the command line arguments
-    parser = init_cmd_args()
-    args = parse_cmd_args(parser)
+    parser = _init_cmd_args()
+    args = _parse_cmd_args(parser)
 
-    # Start a msg output, this will respect the verbosity and will output to
-    # STDERR
-    m = progress.Msg(prefix='', verbose=args.verbose, file=MSG_OUT)
-    m.msg("= Stupid cmd-line program ({0} v{1}) =".format(
-        pkg_name, __version__))
-    m.prefix = MSG_PREFIX
-    m.msg_atts(args)
-    run_stupid_function(
-        args.multiply_this, args.by_these, verbose=args.verbose
+    logger = log.init_logger(
+        _SCRIPT_NAME, verbose=args.verbose
     )
+    log.log_prog_name(
+        _SCRIPT_NAME, pkg_name, __version__, verbose=args.verbose
+    )
+    log.log_args(logger, args)
+
+    try:
+        run_stupid_function(
+            args.multiply_this, args.by_these, verbose=args.verbose
+        )
+    except (BrokenPipeError, KeyboardInterrupt):
+        # Python flushes standard streams on exit; redirect remaining
+        # output to devnull to avoid another BrokenPipeError at shutdown
+        devnull = os.open(os.devnull, os.O_WRONLY)
+        os.dup2(devnull, sys.stdout.fileno())
+        log.log_interrupt(logger)
+    finally:
+        log.log_end(logger)
 
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-def run_stupid_function(arg1, arg2, verbose=False):
+def run_stupid_function(arg1, arg2):
     """The API entry point for running the command line program.
 
     This means that anyone wanting to run the program from their python code
@@ -70,18 +71,20 @@ def run_stupid_function(arg1, arg2, verbose=False):
     vervose : `bool`, optional, default: `False`
         Tell the user what I am doing
     """
-    m = progress.Msg(prefix=MSG_PREFIX, verbose=verbose, file=MSG_OUT)
-    m.msg("running program...")
+    # The call to getLogger will return the same logger object if the name is
+    # the same
+    logger = logging.getLogger(_SCRIPT_NAME)
+    logger.info("running program...")
     print("The result is: {0}".format(docstring_illustration(arg1, arg2)))
 
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-def init_cmd_args():
+def _init_cmd_args():
     """Initialise the command line arguments and return the parser.
 
     Returns
     -------
-    args : :obj:`argparse.ArgumentParser`
+    args : `argparse.ArgumentParser`
         The argparse parser object with arguments added
     """
     parser = argparse.ArgumentParser(
@@ -107,7 +110,7 @@ def init_cmd_args():
 
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-def parse_cmd_args(parser):
+def _parse_cmd_args(parser):
     """Parse the command line arguments.
 
     Parameters
@@ -117,7 +120,7 @@ def parse_cmd_args(parser):
 
     Returns
     -------
-    args : :obj:`argparse.Namespace`
+    args : `argparse.Namespace`
         The argparse namespace object containing the arguments
     """
     args = parser.parse_args()
