@@ -2,7 +2,7 @@
 Here is documentation on the maintenance of the package. This is not really geared towards end users but rather a log of how version numbering is handled and how documentation is built and maintained. Throughout this section `./` indicates the root of the repository.
 
 ## Versioning
-dmd uses 3 level versioning:
+skeleton-package uses 3 level version numbering:
 
 1. Major version number
 2. Minor version number
@@ -13,20 +13,20 @@ For all non-stable versions (which is all of them at present), these are augment
 * release - either `a` (alpha), `b` (beta), `prod` (production)
 * build number, this build number is associated with a release
 
-So, a development version number will look like `0.2.0dev0`
+So, an alpha version number will look like `0.2.0a0`
 
-While dmd is unfinished, the versioning will be slightly ad-hoc but will stabilise once the minimal code base is in place.
+While skeleton-package is unfinished, the versioning will be slightly ad-hoc but will stabilise once the minimal code base is in place.
 
-dmd uses [`bump2version`](https://github.com/c4urself/bump2version) to increment the version numbers throughout the package. The version numbers are located in several different places (a `.` denotes the root of the repository):
+skeleton-package uses [`bump2version`](https://github.com/c4urself/bump2version) to increment the version numbers throughout the package. The version numbers are located in several different places (a `.` denotes the root of the repository):
 
 * `./.bumpversion.cfg`
 * `./README.md`
-* `./dmd/__init__.py`
+* `./skeleton_package/__init__.py`
 * `./setup.py`
 * `./VERSION`
 * `./docs/source/conf.py`
 
-The bumpversion config file is shown below but is also a hidden file in the root of the repository:
+An example bumpversion config file is shown below but is also a hidden file in the root of the repository:
 ```
 [bumpversion]
 current_version = 0.2.0dev0
@@ -57,7 +57,7 @@ replace = __version__: `{new_version}`
 search = __version__ = '{current_version}'
 replace = __version__ = '{new_version}'
 
-[bumpversion:file:./dmd/__init__.py]
+[bumpversion:file:./skeleton_package/__init__.py]
 search = __version__ = '{current_version}'
 replace = __version__ = '{new_version}'
 

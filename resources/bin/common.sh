@@ -8,12 +8,15 @@ check_repo() {
   git_dir="$root_dir"/.git
   resources_dir="$root_dir"/resources
   images_dir="$resources_dir"/images
+  build_dir="$resources_dir"/build
+  conda_dir="$resources_dir"/conda
   sphinx_docs="$root_dir"/docs
   sphinx_source="$sphinx_docs"/source
-  sphinx_build="$sphinx_docs"/build
+  # sphinx_build="$sphinx_docs"/build
   sphinx_static="$sphinx_source"/_static
 
   # files
+  ignore_file="$root_dir"/.gitignore
   glci_file="$root_dir"/.gitlab-ci.yml
   version="$root_dir"/.bumpversion.cfg
   main_readme="$root_dir"/README.md
@@ -21,18 +24,21 @@ check_repo() {
   sphinx_make="$sphinx_docs"/Makefile
 
   dirs=(
-    "$git_dir"
-    "$resources_dir"
-    "$images_dir"
-    "$sphinx_source"
-    "$sphinx_static"
+      "$git_dir"
+      "$resources_dir"
+      "$images_dir"
+      "$build_dir"
+      "$conda_dir"
+      "$sphinx_source"
+      "$sphinx_static"
   )
   files=(
-    "$glci_file"
-    "$version"
-    "$main_readme"
-    "$sphinx_conf"
-    "$sphinx_make"
+      "$ignore_file"
+      "$glci_file"
+      "$version"
+      "$main_readme"
+      "$sphinx_conf"
+      "$sphinx_make"
   )
 
   for i in "${dirs[@]}"; do

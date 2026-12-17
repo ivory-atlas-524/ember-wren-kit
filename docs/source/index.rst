@@ -35,7 +35,6 @@ Contents
    :caption: Project admin
 
    contributing
-   package_management
 
 Indices and tables
 ==================

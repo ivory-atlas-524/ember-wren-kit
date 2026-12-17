@@ -18,7 +18,7 @@ URL = ''
 EMAIL = 'c.finan@ucl.ac.uk'
 AUTHOR = 'Chris Finan'
 REQUIRES_PYTHON = '>=3.7.0'
-VERSION = '0.1.0a1'
+VERSION = '0.1.0a0'
 
 # What packages are required for this module to be executed?
 REQUIRED = [

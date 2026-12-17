@@ -161,6 +161,5 @@ test_code.py
 docs/source/_static
 docs/source/_templates
 
-# Sphinx documentation
-docs/build/doctrees/*
-docs/build/latex/*
+# Sphinx built documentation
+docs/build/*

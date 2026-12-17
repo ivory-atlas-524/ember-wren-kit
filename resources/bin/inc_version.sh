@@ -8,9 +8,6 @@ abort() {
     cd "$curdir"
     exit 1
 }
-
-# source in some common functions
-. common.sh
 PROG_NAME="=== increment-version ==="
 USAGE=$(
 cat <<EOF
@@ -44,6 +41,10 @@ fi
 
 # exit on error and undef not allowed
 set -eu
+
+# source in some common functions
+run_dir="$(dirname $0)"
+. "$run_dir"/common.sh
 
 ROOT_DIR=$(readlink -f "$1")
 # Version should be major, minor, patch, release, build
