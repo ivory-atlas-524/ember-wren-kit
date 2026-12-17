@@ -1,0 +1,46 @@
+package:
+  name: dmd
+  version: 0.2.0a0
+
+source:
+  git_url: https://gitlab.com/cfinan/dmd.git
+
+requirements:
+  build:
+    - python=3.9
+    - setuptools
+
+  run:
+    - bump2version
+    - ipykernel
+    - jupyter>=1
+    - keras
+    - numpy
+    - pandas
+    - pytest-dependency
+    - pytest>=5
+    - python=3.9
+    - pymysql
+    - scikit-learn
+    - stdopen>=0.1.0a0
+    - sqlalchemy-config>=0.1.0a0
+    - seaborn
+    - sqlalchemy>=1.3
+    - sqlalchemy-utils
+    - tensorflow
+    - tqdm
+
+test:
+  imports:
+    - dmd
+
+about:
+  home: "https://gitlab.com/cfinan/dmd"
+  license: GPL-3.0
+  license_family: GPL
+  license_file: LICENSE 
+  summary: "Parse the NHS DM+D XML files into a relational database, uses SQLAlchemy."
+
+extra:
+  recipe-maintainers:
+    - cfin
